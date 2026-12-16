@@ -1,6 +1,10 @@
-# Chat Reader for Codex
+# ChatLens
 
-**Unofficial desktop Chrome extension and local Codex bridge for WhatsApp Web groups.** Independent of WhatsApp, Meta and OpenAI. No affiliation, endorsement or sponsorship is claimed. All product names and trademarks belong to their respective owners.
+A Chrome extension and local bridge for summarizing selected group conversations with Codex.
+
+**Currently supports WhatsApp Web only.** Support for other messaging platforms may be added in the future.
+
+This is an independent, unofficial project and is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta. It is also independent of OpenAI. All trademarks belong to their respective owners.
 
 Choose one open WhatsApp Web group, check its name and prepare up to 30, 150 or 300 recent text messages. Ask Codex for a summary, decisions or action items. There is no background monitoring or message sending.
 
@@ -8,7 +12,7 @@ Choose one open WhatsApp Web group, check its name and prepare up to 30, 150 or 
 
 ## Install once
 
-[Download the latest ZIP](https://github.com/brk33127/chat-reader-for-codex/releases/latest/download/Chat-Reader-for-Codex.zip)
+[Download the latest ZIP](https://github.com/brk33127/ChatLens/releases/latest/download/ChatLens.zip)
 
 | Platform | Setup | Status |
 | --- | --- | --- |
@@ -22,6 +26,8 @@ Requires desktop Google Chrome with unpacked extensions allowed, Node.js 22+ and
 2. Run the setup command above from the extracted folder. It runs synthetic tests, generates an installation-specific identity and secret, registers a native host for your user and adds the chat_reader_codex MCP server. Never share the installed directory.
 3. Open chrome://extensions, enable Developer mode, choose **Load unpacked** and select the **chrome** folder printed by setup. Restart Codex and refresh WhatsApp Web.
 4. If a requirement is missing, resolve it before rerunning setup. For offline diagnostics use **node setup.cjs --test**. This runs tests without registering anything.
+
+Upgrading from 3.0? Close the popup, copy only popup.html from the new chrome folder into your installed chrome folder, change the name to ChatLens and version to 3.1 in your existing chrome/manifest.json, and reload the extension. Keep the existing key and host files. The internal MCP name remains chat_reader_codex for compatibility.
 
 Upgrading from v2? Disable the previous extension and follow its original uninstall instructions for the old MCP and native host registrations. The new name has separate identifiers. Do not install multiple copies of the same release.
 

@@ -64,7 +64,7 @@ function main(){
    write('chrome/manifest.json',{...require('./template.json'),key:key.toString('base64')})
    write(wrapper,win?'@echo off\r\n"'+process.execPath+'" "%~dp0bridge.cjs" host\r\n':'#!/bin/sh\nexec '+quote(process.execPath)+' '+quote(bridge)+' host\n',0o700)
    fs.mkdirSync(path.dirname(dest),{recursive:true})
-   write(dest,{name:host,description:'Chat Reader for Codex',path:wrapper,type:'stdio',allowed_origins:['chrome-extension://'+id+'/']})
+   write(dest,{name:host,description:'ChatLens',path:wrapper,type:'stdio',allowed_origins:['chrome-extension://'+id+'/']})
    if(win){
      requireOK(run('reg.exe',['add',registry,'/ve','/t','REG_SZ','/d',dest]))
      registered=true

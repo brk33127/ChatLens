@@ -67,7 +67,7 @@ if(process.argv[2]==='host'){
  if(id===undefined)return
  let done=false
  function reply(result,error){if(!done)send({jsonrpc:'2.0',id,result,error});done=true}
- if(method==='initialize')return reply({protocolVersion:p.protocolVersion,capabilities:{tools:{}},serverInfo:{name:'chat_reader_codex',version:'3.0.0'}})
+ if(method==='initialize')return reply({protocolVersion:p.protocolVersion,capabilities:{tools:{}},serverInfo:{name:'chat_reader_codex',version:'3.1.0'}})
  if(method==='ping')return reply({})
  if(method==='tools/list')return reply({tools:[{name:'read_group_messages',description,inputSchema:{type:'object',properties:{offset:{type:'integer',minimum:0}},additionalProperties:false}}]})
  if(method!=='tools/call')return reply(undefined,{code:-32601,message:'Unknown method'})

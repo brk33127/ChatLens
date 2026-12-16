@@ -1,12 +1,12 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Chat Reader for Codex</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><title>ChatLens</title>
 <style>
 *{box-sizing:border-box}body{width:336px;margin:0;color:#123c39;font:14px/1.45 "Segoe UI",sans-serif;background:#f6faf8}header{display:flex;align-items:center;gap:10px;padding:16px 20px;background:#103e39;color:white;font-size:17px;font-weight:600}header small{margin-left:auto;color:#a4dac8}main{padding:20px}h1{font-size:21px;line-height:1.25;margin:4px 0 6px;overflow-wrap:anywhere}p{margin:0 0 14px;color:#45645d}label{font-weight:600;font-size:13px}select,button{font:inherit;border-radius:9px;width:100%;padding:10px 12px;cursor:pointer}select{border:1px solid #bad4cb;background:white;margin:6px 0 12px;color:inherit}button{background:#08785e;color:white;border:0;font-weight:600}button:disabled{opacity:.55;cursor:default}button:hover:enabled{filter:brightness(.93)}#clear{color:#45645d;background:transparent;font-size:13px}#status:not(:empty){background:#dff3ea;padding:12px;border-radius:8px;margin-top:10px}#status.bad{background:#fee9de;color:#853400}footer{font-size:12px;color:#516e68;border-top:1px solid #dbe6e2;padding:12px 20px}small{font-size:12px;letter-spacing:.5px}
 </style>
-<header><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#83edc5" stroke-width="2"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>Chat Reader for Codex<small>3.0</small></header>
+<header><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#83edc5" stroke-width="2"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>ChatLens<small>3.1</small></header>
 <main><small>ACTIVE GROUP</small><h1 id="name" dir="auto">Checking…</h1>
 <p id="hint">Checking the active WhatsApp Web tab.</p>
 <label for="limit">Recent messages</label><select id="limit"><option value="30">30 · Quick look</option><option value="150" selected>150 · Standard</option><option value="300">300 · Extended</option></select>
 <label style="display:block;margin-bottom:14px"><input type="checkbox" id="consent"> I confirm this is the intended group and I am authorized to share these messages with OpenAI via Codex.</label><button id="go" disabled>Prepare messages</button>
 <div id="status" role="status"></div><button id="clear">Clear local copy</button></main>
-<footer>Unofficial. Independent of WhatsApp and Meta. Partial text only. Local buffer expires in 5 minutes. Codex history may persist. Use at your own risk.</footer>
+<footer>Currently supports WhatsApp Web only. Unofficial. Independent of WhatsApp and Meta. Partial text only. Local buffer expires in 5 minutes. Codex history may persist. Use at your own risk.</footer>
 <script src="recent.js"></script><script src="popup.js"></script></html>
