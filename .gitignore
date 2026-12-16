@@ -5,3 +5,4 @@ chrome/manifest.json
 *.log
 *.zip
 .env*
+host.sh

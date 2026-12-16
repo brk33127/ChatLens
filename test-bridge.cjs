@@ -1,5 +1,5 @@
 const fs=require('fs'),assert=require('assert/strict'),data={skipped:0,rows:Array.from({length:900},(_,i)=>['?',String(i)])}
-const dir=fs.mkdtempSync(require('path').join(require('os').tmpdir(),'whatsapp_reader-'))
+const dir=fs.mkdtempSync(require('path').join(require('os').tmpdir(),'chat_reader_codex-'))
 fs.copyFileSync(__dirname+'/bridge.cjs',dir+'/bridge.cjs')
 fs.writeFileSync(dir+'/secret.json',JSON.stringify(require('crypto').randomUUID()))
 const launch=(...args)=>require('child_process').spawn(process.execPath,['bridge.cjs',...args],{cwd:dir,stdio:['pipe','pipe','inherit']})

@@ -1,6 +1,6 @@
-# WhatsApp Reader
+# Chat Reader for Codex
 
-**Unofficial Windows project for Chrome and Codex.** Independent of WhatsApp, Meta and OpenAI. No affiliation, endorsement or sponsorship is claimed. All product names and trademarks belong to their respective owners.
+**Unofficial desktop Chrome extension and local Codex bridge for WhatsApp Web groups.** Independent of WhatsApp, Meta and OpenAI. No affiliation, endorsement or sponsorship is claimed. All product names and trademarks belong to their respective owners.
 
 Choose one open WhatsApp Web group, check its name and prepare up to 30, 150 or 300 recent text messages. Ask Codex for a summary, decisions or action items. There is no background monitoring or message sending.
 
@@ -8,12 +8,22 @@ Choose one open WhatsApp Web group, check its name and prepare up to 30, 150 or 
 
 ## Install once
 
-Requires Windows, Chrome, Node.js 22 or later and an existing Codex installation with the codex CLI on PATH. No npm packages are needed.
+[Download the latest ZIP](https://github.com/brk33127/chat-reader-for-codex/releases/latest/download/Chat-Reader-for-Codex.zip)
 
-1. Download the source ZIP, extract it into a permanent, private, non-synced folder and inspect the scripts. Do not run the installer as administrator.
-2. Run Install.cmd. It runs synthetic tests, generates a local secret and extension identity, registers a Chrome native host for the current Windows user and adds the whatsapp_reader MCP server to Codex.
-3. Open chrome://extensions, turn on Developer mode, select **Load unpacked** and choose the extracted chrome folder. Keep the installation folder in place.
-4. Restart Codex. If setup fails, inspect the output and check the registrations below before retrying in a fresh folder. Never publish your installed directory.
+| Platform | Setup | Status |
+| --- | --- | --- |
+| Windows | Double-click Install.cmd | Offline tests on Windows |
+| macOS | Run **node setup.cjs** in Terminal | Experimental |
+| Linux | Run **node setup.cjs** in a terminal | Experimental |
+
+Requires desktop Google Chrome with unpacked extensions allowed, Node.js 22+ and Codex with MCP CLI support. Check **node --version** and **codex mcp --help** in your terminal. The installer also looks for the desktop app's bundled CLI on Windows and macOS. No npm packages are needed. Phones, web-only ChatGPT, restricted Chrome profiles and sandboxed browser packages are unsupported.
+
+1. Extract the ZIP to a permanent, private, non-synced local folder. Review the scripts. Use your regular account without administrator privileges. Keep the folder in place.
+2. Run the setup command above from the extracted folder. It runs synthetic tests, generates an installation-specific identity and secret, registers a native host for your user and adds the chat_reader_codex MCP server. Never share the installed directory.
+3. Open chrome://extensions, enable Developer mode, choose **Load unpacked** and select the **chrome** folder printed by setup. Restart Codex and refresh WhatsApp Web.
+4. If a requirement is missing, resolve it before rerunning setup. For offline diagnostics use **node setup.cjs --test**. This runs tests without registering anything.
+
+Upgrading from v2? Disable the previous extension and follow its original uninstall instructions for the old MCP and native host registrations. The new name has separate identifiers. Do not install multiple copies of the same release.
 
 ## Read a group
 
@@ -31,13 +41,15 @@ Run `node test-recent.cjs` and `node test-bridge.cjs` for synthetic checks of sc
 
 ## Uninstall
 
-Remove the extension from Chrome. In Command Prompt, inspect the paths with the first two commands. Only run the final two if both entries belong to this installation.
+Remove the extension from Chrome. On Windows, in Command Prompt, inspect the paths with the first two commands. Only run the final two if both entries belong to this installation.
 
 ~~~bat
-codex mcp get whatsapp_reader
-reg query HKCU\Software\Google\Chrome\NativeMessagingHosts\local.whatsapp_reader.read
-codex mcp remove whatsapp_reader
-reg delete HKCU\Software\Google\Chrome\NativeMessagingHosts\local.whatsapp_reader.read /f
+codex mcp get chat_reader_codex
+reg query HKCU\Software\Google\Chrome\NativeMessagingHosts\local.chat_reader_codex.read
+codex mcp remove chat_reader_codex
+reg delete HKCU\Software\Google\Chrome\NativeMessagingHosts\local.chat_reader_codex.read /f
 ~~~
 
 Restart Codex and remove the extracted installation folder. Manage any Codex conversation history separately.
+
+On macOS or Linux, verify **codex mcp get chat_reader_codex** points to your installation and run **codex mcp remove chat_reader_codex**. Remove only the matching local.chat_reader_codex.read.json file printed by setup. Its standard location is ~/Library/Application Support/Google/Chrome/NativeMessagingHosts on macOS and ~/.config/google-chrome/NativeMessagingHosts on Linux. Restart Codex before removing the extracted folder.
