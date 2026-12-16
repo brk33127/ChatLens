@@ -1,0 +1,7 @@
+secret.json
+host.cmd
+host.json
+chrome/manifest.json
+*.log
+*.zip
+.env*
