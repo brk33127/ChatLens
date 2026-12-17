@@ -16,7 +16,7 @@ Choose one open WhatsApp Web group, check its name and prepare up to 30, 150 or 
 
 | Platform | Setup | Status |
 | --- | --- | --- |
-| Windows | Double-click Install.cmd | Offline tests on Windows |
+| Windows | Double-click Install.cmd | ✅ Verified on Windows (offline tests) |
 | macOS | Run **node setup.cjs** in Terminal | Experimental |
 | Linux | Run **node setup.cjs** in a terminal | Experimental |
 
